@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Cloud Resource Optimizer</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.8rem;
+}
+
+.subtitle {
+    text-align: center;
+    opacity: 0.85;
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    color: #333;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    animation: float 3s ease-in-out infinite;
+}
+
+.card h2 {
+    font-size: 2.5rem;
+    margin: 0;
+    color: #2563eb;
+}
+
+.card p {
+    margin-top: 8px;
+    color: #64748b;
+}
+
+.controls {
+    text-align: center;
+    margin: 40px 0;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+.analyze {
+    background: #34d399;
+    color: #064e3b;
+}
+
+.optimize {
+    background: #fbbf24;
+    color: #78350f;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.status {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.recommend {
+    background: white;
+    color: #111;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 40px;
+}
+
+.recommend h3 {
+    margin-top: 0;
+}
+
+.rec {
+    background: #ecfdf5;
+    border-left: 6px solid #10b981;
+    padding: 12px;
+    margin: 10px 0;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🚀 AI Cloud Resource Optimizer</h1>
+<p class="subtitle">AI-Based Cloud Resource Allocation using Reinforcement Learning</p>
+
+<div class="cards">
+    <div class="card">
+        <h2 id="cpu">0%</h2>
+        <p>Avg CPU Usage</p>
+    </div>
+    <div class="card">
+        <h2 id="cost">$0</h2>
+        <p>Total Cost</p>
+    </div>
+    <div class="card">
+        <h2 id="savings">$0</h2>
+        <p>AI Savings</p>
+    </div>
+</div>
+
+<div class="controls">
+    <button class="analyze" onclick="analyze()">🤖 AI Analyze</button>
+    <button class="optimize" onclick="optimize()">⚡ Optimize Now</button>
+</div>
+
+<p class="status" id="status">Click AI Analyze to start</p>
+
+<div class="recommend">
+    <h3>🤖 AI Recommendations</h3>
+    <div id="recs">
+        Waiting for AI analysis...
+    </div>
+</div>
+
+</div>
+
+<script>
+function analyze() {
+    document.getElementById("status").innerText = "🔍 Analyzing cloud usage...";
+    fetch("/analyze")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("cpu").innerText = data.cpu + "%";
+            document.getElementById("cost").innerText = "$" + data.cost;
+            document.getElementById("status").innerText = "✅ AI Analysis Complete";
+            document.getElementById("recs").innerHTML = `
+                <div class="rec">High CPU detected during peak hours</div>
+                <div class="rec">Over-provisioned memory resources</div>
+            `;
+        });
+}
+
+function optimize() {
+    document.getElementById("status").innerText = "⚡ Optimizing resources...";
+    fetch("/optimize")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("cpu").innerText = data.cpu + "%";
+            document.getElementById("cost").innerText = "$" + data.cost;
+            document.getElementById("savings").innerText = "$" + data.savings;
+            document.getElementById("status").innerText = "🚀 Optimization Applied Successfully";
+            document.getElementById("recs").innerHTML = `
+                <div class="rec">Scaled down idle VMs</div>
+                <div class="rec">Balanced CPU-Memory ratio</div>
+                <div class="rec">Estimated cost reduction achieved</div>
+            `;
+        });
+}
+</script>
+
+</body>
+</html>
